@@ -1,0 +1,56 @@
+[
+  {
+    "trigger": "open github",
+    "action": "open_url",
+    "target": "https://github.com",
+    "response": "Opening GitHub for you."
+  },
+  {
+    "trigger": "open youtube",
+    "action": "open_url",
+    "target": "https://youtube.com",
+    "response": "Opening YouTube."
+  },
+  {
+    "trigger": "who created you",
+    "action": "speak",
+    "target": null,
+    "response": "I am an Advanced Voice Assistant powered by Python and Gemini AI."
+  },
+  {
+    "trigger": "tell me a joke",
+    "action": "speak",
+    "target": null,
+    "response": "Why do programmers prefer dark mode? Because light attracts bugs!"
+  },
+  {
+    "trigger": "test trigger",
+    "action": "speak",
+    "target": null,
+    "response": "Custom test response."
+  },
+  {
+    "trigger": "test trigger",
+    "action": "speak",
+    "target": null,
+    "response": "Custom test response."
+  },
+  {
+    "trigger": "test trigger",
+    "action": "speak",
+    "target": null,
+    "response": "Custom test response."
+  },
+  {
+    "trigger": "test trigger",
+    "action": "speak",
+    "target": null,
+    "response": "Custom test response."
+  },
+  {
+    "trigger": "test trigger",
+    "action": "speak",
+    "target": null,
+    "response": "Custom test response."
+  }
+]

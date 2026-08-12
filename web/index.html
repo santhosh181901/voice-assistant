@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Assistant Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+
+    <div class="app-container">
+        <!-- Header / Status Bar -->
+        <header class="header">
+            <div class="logo-area">
+                <div class="assistant-avatar pulse">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="22"></line>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Gemini Voice Assistant</h1>
+                    <span class="subtitle">AI Powered Voice Companion</span>
+                </div>
+            </div>
+
+            <div class="status-badges">
+                <div class="badge" id="gemini-badge">
+                    <span class="dot"></span> Gemini AI: <strong id="gemini-status">Checking...</strong>
+                </div>
+                <div class="badge">
+                    <span class="dot active"></span> Mode: <strong>Web & Voice</strong>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <main class="dashboard-grid">
+            <!-- Left Column: Audio Mic Visualizer & Interactive Input -->
+            <section class="card visualizer-card">
+                <h2>Voice Console</h2>
+                
+                <div class="mic-wave-container" id="mic-container">
+                    <div class="mic-button" id="mic-btn" title="Click to Speak">
+                        <svg class="mic-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="22"></line>
+                        </svg>
+                    </div>
+                    <div class="waves">
+                        <div class="wave w1"></div>
+                        <div class="wave w2"></div>
+                        <div class="wave w3"></div>
+                    </div>
+                </div>
+
+                <div class="listening-status" id="listening-status">Tap microphone to speak</div>
+
+                <!-- Text Command Input -->
+                <form class="input-form" id="command-form">
+                    <input type="text" id="command-input" placeholder="Say 'Hello', 'What's the weather', 'Set reminder'..." autocomplete="off">
+                    <button type="submit" id="send-btn">
+                        <span>Send</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+
+                <!-- Quick Action Buttons -->
+                <div class="quick-actions">
+                    <span class="section-label">Quick Prompts</span>
+                    <div class="tags">
+                        <button class="tag-btn" data-cmd="hello">👋 Hello</button>
+                        <button class="tag-btn" data-cmd="what time is it">🕒 Time & Date</button>
+                        <button class="tag-btn" data-cmd="what's the weather in London">🌤️ London Weather</button>
+                        <button class="tag-btn" data-cmd="remind me to take a break in 10 seconds">🔔 10s Reminder</button>
+                        <button class="tag-btn" data-cmd="who is Albert Einstein">💡 Who is Einstein</button>
+                        <button class="tag-btn" data-cmd="open github">🔗 Open GitHub</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Middle Column: Transcript & Intent Output Log -->
+            <section class="card log-card">
+                <div class="card-header">
+                    <h2>Live Activity Log</h2>
+                    <button class="text-btn" id="clear-log-btn">Clear Log</button>
+                </div>
+                <div class="conversation-log" id="conversation-log">
+                    <div class="log-entry system">
+                        <div class="speaker">Assistant</div>
+                        <div class="message">Welcome to your Voice Assistant! Click the mic to start.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Interactive Widgets & Management -->
+            <section class="right-widgets">
+                <!-- Weather Widget -->
+                <div class="card widget-card">
+                    <h2>Live Weather</h2>
+                    <div class="weather-box" id="weather-box">
+                        <div class="weather-temp" id="weather-city">Checking...</div>
+                        <div class="weather-desc" id="weather-desc">Loading live weather updates</div>
+                    </div>
+                </div>
+
+                <!-- Active Reminders Widget -->
+                <div class="card widget-card">
+                    <h2>Active Reminders</h2>
+                    <div class="reminder-list" id="reminder-list">
+                        <div class="empty-state">No reminders scheduled</div>
+                    </div>
+                </div>
+
+                <!-- Custom Commands Manager Widget -->
+                <div class="card widget-card">
+                    <div class="card-header">
+                        <h2>Custom Commands</h2>
+                        <button class="text-btn" id="add-cmd-btn">+ Add Command</button>
+                    </div>
+                    <div class="custom-cmd-list" id="custom-cmd-list">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Adding Custom Commands -->
+    <div class="modal-overlay" id="custom-cmd-modal">
+        <div class="modal-content glass-card">
+            <h3>Add Custom Voice Command</h3>
+            <form id="new-custom-cmd-form">
+                <div class="form-group">
+                    <label>Voice Trigger Phrase</label>
+                    <input type="text" id="cmd-trigger" placeholder="e.g. open twitter" required>
+                </div>
+                <div class="form-group">
+                    <label>Action Type</label>
+                    <select id="cmd-action">
+                        <option value="speak">Speak Text</option>
+                        <option value="open_url">Open Website URL</option>
+                    </select>
+                </div>
+                <div class="form-group" id="target-group">
+                    <label>URL Target (Optional)</label>
+                    <input type="url" id="cmd-target" placeholder="https://x.com">
+                </div>
+                <div class="form-group">
+                    <label>Spoken Response</label>
+                    <input type="text" id="cmd-response" placeholder="Opening Twitter for you." required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn secondary" id="close-modal-btn">Cancel</button>
+                    <button type="submit" class="btn primary">Save Command</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
